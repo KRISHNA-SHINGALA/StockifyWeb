@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddCustomer.aspx.cs" Inherits="StockifyWeb.AddCustomer" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddCustomer.aspx.cs" Inherits="StockifyWeb.AddCustomer" %>
 <%@ Register Src="~/Screens/Sidebar.ascx" TagPrefix="uc" TagName="Sidebar" %>
 <%@ Register Src="~/Screens/Topbar.ascx" TagPrefix="uc" TagName="Topbar" %>
 
@@ -31,9 +31,12 @@
                     
                     <!-- Page Header -->
                     <div class="mb-4">
-                        <h1 class="fw-bold mb-1 fs-3">Add New Customer</h1>
-                        <p class="text-muted small mb-0">Create a new customer profile for billing and tracking purchases.</p>
+                        <h1 class="fw-bold mb-1 fs-3"><asp:Literal ID="litPageTitle" runat="server" Text="Add New Customer" /></h1>
+                        <p class="text-muted small mb-0">Create or update a customer profile for billing and tracking purchases.</p>
                     </div>
+
+                    <asp:Label ID="lblMessage" runat="server" Visible="false"></asp:Label>
+                    <asp:HiddenField ID="hfCustomerId" runat="server" Value="0" />
 
                     <!-- Basic Information Section -->
                     <fieldset class="custom-fieldset">
@@ -94,7 +97,7 @@
                                 <div class="col-md-6">
                                     <label class="form-label text-dark fw-medium small mb-1">Opening Balance (₹) *</label>
                                     <asp:TextBox ID="txtOpeningBalance" runat="server" TextMode="Number" CssClass="form-control form-control-custom" Text="0"></asp:TextBox>
-                                    <asp:RequiredFieldValidator ID="Username4" runat="server" ControlToValidate="txtOpeningBalance" ErrorMessage="Name is reqired!Opening balance is required!" ForeColor="Red"></asp:RequiredFieldValidator>
+                                    <asp:RequiredFieldValidator ID="Username4" runat="server" ControlToValidate="txtOpeningBalance" ErrorMessage="Opening balance is required!" ForeColor="Red"></asp:RequiredFieldValidator>
                                 </div>
                             </div>
                         </div>

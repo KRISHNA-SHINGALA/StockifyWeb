@@ -31,9 +31,12 @@
                     
                     <!-- Page Header -->
                     <div class="mb-4">
-                        <h1 class="fw-bold mb-1 fs-3">Add New Supplier</h1>
-                        <p class="text-muted small mb-0">Create a new vendor profile for purchasing and inventory tracking.</p>
+                        <h1 class="fw-bold mb-1 fs-3"><asp:Literal ID="litPageTitle" runat="server" Text="Add New Supplier" /></h1>
+                        <p class="text-muted small mb-0">Create or update a vendor profile for purchasing and inventory tracking.</p>
                     </div>
+
+                    <asp:Label ID="lblMessage" runat="server" Visible="false"></asp:Label>
+                    <asp:HiddenField ID="hfSupplierId" runat="server" Value="0" />
 
                     <!-- Form Container -->
                     <div class="add-sup-container bg-white p-4 p-md-5">

@@ -17,5 +17,16 @@ namespace StockifyWeb
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+
+        void Application_BeginRequest(object sender, EventArgs e)
+        {
+            string appPath = Request.AppRelativeCurrentExecutionFilePath;
+            if (string.Equals(appPath, "~/", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(appPath, "~/Default.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                Response.Redirect("~/Screens/Default.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+            }
+        }
     }
 }

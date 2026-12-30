@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="StockifyWeb.Login" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="StockifyWeb.Login" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -28,6 +28,8 @@
 
                     <h2 class="welcome-title">Welcome back</h2>
                     <p class="welcome-subtitle">Sign in to manage your inventory, billing and daily shop operations.</p>
+
+                    <asp:Label ID="lblMessage" runat="server" Visible="false"></asp:Label>
 
                     <div class="mb-3 mt-4">
                         <label class="form-label text-white-50 small fw-bold">Username</label>
